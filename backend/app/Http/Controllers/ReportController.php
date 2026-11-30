@@ -213,7 +213,8 @@ class ReportController extends Controller implements HasMiddleware
 
     private function salesBetween(Carbon $from, Carbon $to): Collection
     {
-        return Sale::whereBetween('created_at', [$from, $to])
+        return Sale::where('status', '!=', 'cancelled')
+            ->whereBetween('created_at', [$from, $to])
             ->with(['customer', 'seller', 'user', 'items.product.supplier', 'payments'])
             ->orderBy('created_at')
             ->get();
