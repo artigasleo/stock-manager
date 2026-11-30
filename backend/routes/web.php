@@ -62,6 +62,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/sales/{sale}/status', [SaleController::class, 'updateStatus'])->name('sales.updateStatus');
     Route::patch('/sales/{sale}/customer', [SaleController::class, 'updateCustomer'])->name('sales.updateCustomer');
     Route::post('/sales/{sale}/nfce', [SaleController::class, 'emitNfce'])->name('sales.nfce.emit');
+    Route::get('/sales/{sale}/nfce/danfe', [SaleController::class, 'danfe'])->name('sales.nfce.danfe');
     Route::get('/nfce/export', [NfceController::class, 'export'])->name('nfce.export');
 
     Route::get('/caixa', [CashClosingController::class, 'index'])->name('cashClosings.index');

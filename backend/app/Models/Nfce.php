@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'numero',
     'chave_acesso',
     'protocolo_autorizacao',
+    'autorizado_em',
     'cstat',
     'motivo',
     'xml_path',
@@ -24,6 +25,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Nfce extends Model
 {
     protected $table = 'nfce';
+
+    protected function casts(): array
+    {
+        return [
+            'autorizado_em' => 'datetime',
+        ];
+    }
 
     public function sale(): BelongsTo
     {

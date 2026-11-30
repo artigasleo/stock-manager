@@ -16,6 +16,7 @@ use App\Models\Sale;
 use App\Models\Seller;
 use App\Models\Setting;
 use App\Models\Unit;
+use App\Services\Nfce\QrCodeGenerator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
@@ -27,7 +28,7 @@ class SaleController extends Controller implements HasMiddleware
     public static function middleware(): array
     {
         return [
-            new Middleware('permission:sales.view', only: ['index']),
+            new Middleware('permission:sales.view', only: ['index', 'danfe']),
             new Middleware('permission:sales.edit', only: ['store', 'updateStatus', 'updateCustomer', 'emitNfce']),
         ];
     }
@@ -80,6 +81,21 @@ class SaleController extends Controller implements HasMiddleware
         $action->execute($request, $sale);
 
         return redirect()->route('sales.index')->with('success', 'Cliente da venda atualizado.');
+    }
+
+    public function danfe(Sale $sale, QrCodeGenerator $qrCodeGenerator): View
+    {
+        abort_unless($sale->nfce?->status === 'authorized', 404);
+
+        $sale->load('items.product', 'customer', 'seller', 'payments', 'nfce');
+
+        return view('nfce.danfe', [
+            'sale' => $sale,
+            'nfce' => $sale->nfce,
+            'emitente' => config('nfce.emitente'),
+            'paymentLabels' => config('payments.methods'),
+            'qrCodeSvg' => $qrCodeGenerator->svg($sale->nfce->qrcode_url),
+        ]);
     }
 
     public function emitNfce(Sale $sale, EmitNfce $action): RedirectResponse

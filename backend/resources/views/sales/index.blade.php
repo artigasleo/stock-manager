@@ -246,7 +246,7 @@
                                     <p class="text-xs text-stone-500 break-all">{{ $sale->nfce->chave_acesso }}</p>
                                     @if ($sale->nfce->qrcode_url)
                                         <a
-                                            href="{{ $sale->nfce->qrcode_url }}"
+                                            href="{{ route('sales.nfce.danfe', $sale) }}"
                                             target="_blank"
                                             rel="noopener"
                                             class="text-brand hover:underline cursor-pointer text-xs"

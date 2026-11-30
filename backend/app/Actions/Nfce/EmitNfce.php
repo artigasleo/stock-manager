@@ -6,6 +6,7 @@ use App\Models\Nfce;
 use App\Models\Sale;
 use App\Models\Unit;
 use App\Services\Nfce\NfceXmlBuilder;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use NFePHP\Common\Certificate;
@@ -74,6 +75,7 @@ class EmitNfce
                 $authorized = Complements::toAuthorize($signed, $response);
                 $chave = (string) $standard->protNFe->infProt->chNFe;
                 $protocolo = (string) $standard->protNFe->infProt->nProt;
+                $dhRecbto = $standard->protNFe->infProt->dhRecbto ?? null;
 
                 $path = "nfce/{$chave}.xml";
                 Storage::put($path, $authorized);
@@ -82,6 +84,7 @@ class EmitNfce
                     'status' => 'authorized',
                     'chave_acesso' => $chave,
                     'protocolo_autorizacao' => $protocolo,
+                    'autorizado_em' => $dhRecbto ? Carbon::parse($dhRecbto) : now(),
                     'cstat' => $cstat,
                     'motivo' => $motivo,
                     'xml_path' => $path,
